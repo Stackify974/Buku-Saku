@@ -1,20 +1,20 @@
 {
-  "name": "Buku Kas Modern",
-  "short_name": "Buku Kas",
+  "name": "BukuSaku",
+  "short_name": "BukuSaku",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f8fafc",
+  "background_color": "#ffffff",
   "theme_color": "#ffffff",
   "icons": [
     {
-      "src": "./logo-bukukas%20modren.png",
+      "src": "./logo.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./logo-bukukas%20modren.png",
+      "src": "./logo.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
