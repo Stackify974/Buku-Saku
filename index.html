@@ -98,7 +98,7 @@
                     <div class="min-w-0">
                         <div class="flex items-center space-x-1.5 sm:space-x-2 flex-nowrap">
                             <h1 class="font-serif font-bold text-base sm:text-xl text-slate-900 dark:text-white tracking-tight truncate">BukuSaku</h1>
-                            <!-- Indikator Lingkaran Sync Spreadsheet (Berputar saat memuat/menyimpan, berhenti saat selesai) -->
+                            <!-- Indikator Lingkaran Sync Spreadsheet -->
                             <span id="syncStatusBadge" title="Memuat data dari Spreadsheet..." class="w-6 h-6 sm:w-6 sm:h-6 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 flex items-center justify-center shrink-0 transition-colors">
                                 <i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i>
                             </span>
@@ -366,12 +366,13 @@
                     </div>
 
                     <div class="overflow-x-auto -mx-4 sm:mx-0">
-                        <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[460px]">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[520px]">
                             <thead>
                                 <tr class="border-b border-slate-200 dark:border-slate-700 text-slate-400 font-semibold uppercase text-[10px] sm:text-[11px]">
                                     <th class="py-2.5 px-4 sm:px-3">Catatan / Kategori</th>
                                     <th class="py-2.5 px-3">Jenis</th>
                                     <th class="py-2.5 px-3">Tanggal &amp; Waktu</th>
+                                    <th class="py-2.5 px-3 text-center">Bukti</th>
                                     <th class="py-2.5 px-4 sm:px-3 text-right">Jumlah</th>
                                 </tr>
                             </thead>
@@ -428,13 +429,14 @@
             <!-- Full Transaksi Table -->
             <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-sm overflow-hidden">
                 <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[600px]">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[680px]">
                         <thead class="bg-slate-50 dark:bg-slate-900/50 border-b border-slate-200 dark:border-slate-700 text-slate-400 font-semibold uppercase text-[10px] sm:text-[11px]">
                             <tr>
                                 <th class="py-3 px-4">ID &amp; Transaksi</th>
                                 <th class="py-3 px-4">Jenis</th>
                                 <th class="py-3 px-4">Kategori</th>
                                 <th class="py-3 px-4">Tanggal &amp; Waktu</th>
+                                <th class="py-3 px-4 text-center">Bukti Foto</th>
                                 <th class="py-3 px-4 text-right">Jumlah (Rp)</th>
                                 <th class="py-3 px-4 text-center">Aksi</th>
                             </tr>
@@ -546,7 +548,7 @@
         <section id="tab-data" class="tab-content space-y-4 sm:space-y-6 hidden">
             <div>
                 <h2 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">INTEGRASI &amp; MANAJEMEN DATA</h2>
-                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Kelola koneksi Google Spreadsheet dan cadangan Excel</p>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Kelola koneksi Google Spreadsheet, Google Drive Foto, dan cadangan Excel</p>
             </div>
 
             <!-- KARTU GOOGLE SPREADSHEET AUTO-SYNC -->
@@ -556,8 +558,8 @@
                         <i data-lucide="sheet" class="w-5 h-5 sm:w-6 sm:h-6"></i>
                     </div>
                     <div class="min-w-0">
-                        <h3 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">Google Spreadsheet Auto-Sync</h3>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Tautkan URL Google Apps Script Web App Anda. Perubahan di web akan otomatis terintegrasi 1000ms.</p>
+                        <h3 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">Google Spreadsheet &amp; Drive Auto-Sync</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Tautkan URL Google Apps Script Web App Anda. Perubahan data &amp; foto bukti terkompresi otomatis terintegrasi 1000ms.</p>
                     </div>
                 </div>
 
@@ -624,18 +626,18 @@
     <!-- FOOTER -->
     <footer class="bg-white dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700 py-4 mt-auto">
         <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-400 dark:text-slate-500">
-            &copy; 2026 BukuSaku. Terintegrasi penuh dengan Google Spreadsheet &amp; Local Storage.
+            &copy; 2026 BukuSaku. Terintegrasi penuh dengan Google Spreadsheet, Google Drive &amp; Local Storage.
         </div>
     </footer>
 
 
     <!-- ==================== ALL MODALS ==================== -->
 
-    <!-- MODAL 1: TRANSAKSI -->
+    <!-- MODAL 1: TRANSAKSI (DENGAN DROP FOTO, KOMPRESI OTOMATIS & TOMBOL HAPUS) -->
     <div id="modalTransaksi" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-900/60 backdrop-blur-sm">
-        <div class="bg-white dark:bg-slate-800 rounded-t-3xl sm:rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-4 max-h-[90vh] overflow-y-auto">
+        <div class="bg-white dark:bg-slate-800 rounded-t-3xl sm:rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-4 max-h-[92vh] overflow-y-auto custom-scrollbar">
             <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-700 pb-3">
-                <h3 id="modalTxTitle" class="font-bold text-slate-800 dark:text-white text-base">Tambah Transaksi</h3>
+                <h3 id="modalTxTitle" class="font-bold text-slate-800 dark:text-white text-base">Tambah Transaksi Baru</h3>
                 <button onclick="tutupModal('modalTransaksi')" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
             <form id="formTransaksi" onsubmit="handleSubmitedTx(event)" class="space-y-3 text-xs sm:text-sm">
@@ -686,11 +688,75 @@
                     <input type="text" id="txCatatan" placeholder="misal: Bayar buku, Gaji harian..." class="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none">
                 </div>
 
+                <!-- DROP FOTO BUKTI TRANSAKSI -->
+                <div>
+                    <label class="block font-medium text-slate-600 dark:text-slate-300 mb-1">Bukti Foto Transaksi (Opsional)</label>
+                    <input type="file" id="txFotoInput" accept="image/*" class="hidden" onchange="handlePilihFotoTx(event)">
+
+                    <!-- Area Dropzone -->
+                    <div id="txFotoDropzone"
+                         onclick="document.getElementById('txFotoInput').click()"
+                         ondragover="handleDragOverFoto(event)"
+                         ondragleave="handleDragLeaveFoto(event)"
+                         ondrop="handleDropFoto(event)"
+                         class="border-2 border-dashed border-slate-300 dark:border-slate-600 hover:border-indigo-500 dark:hover:border-indigo-400 rounded-xl p-4 text-center cursor-pointer bg-slate-50/70 dark:bg-slate-900/60 transition flex flex-col items-center justify-center gap-1.5">
+                        <div class="w-9 h-9 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                            <i data-lucide="image-plus" class="w-5 h-5"></i>
+                        </div>
+                        <p class="text-xs font-semibold text-slate-700 dark:text-slate-200">Klik atau seret (drop) foto struk/bukti ke sini</p>
+                        <p class="text-[11px] text-slate-400">Otomatis terkompresi ringan &amp; tersimpan ke Google Drive</p>
+                    </div>
+
+                    <!-- Preview Foto + Tombol Hapus -->
+                    <div id="txFotoPreviewWrapper" class="hidden mt-2 relative rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 p-2.5">
+                        <div class="flex items-center gap-3">
+                            <img id="txFotoPreviewImg" src="" alt="Preview Bukti" class="w-16 h-16 object-cover rounded-lg border border-slate-200 dark:border-slate-700 shrink-0 bg-white">
+                            <div class="min-w-0 flex-1">
+                                <p id="txFotoInfoText" class="text-xs font-semibold text-slate-700 dark:text-slate-200 truncate">Foto siap diunggah</p>
+                                <p id="txFotoSizeText" class="text-[11px] text-emerald-600 dark:text-emerald-400 mt-0.5">Terkompresi otomatis</p>
+                            </div>
+                            <button type="button" onclick="hapusFotoTerpilihTx()" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/70 dark:hover:bg-rose-900 text-rose-600 dark:text-rose-400 text-xs font-semibold flex items-center gap-1 shrink-0 transition" title="Hapus Foto">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                <span>Hapus</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="pt-2 flex justify-end space-x-2">
                     <button type="button" onclick="tutupModal('modalTransaksi')" class="px-4 py-2.5 bg-slate-100 dark:bg-slate-700 rounded-xl text-slate-600 dark:text-slate-200 font-medium">Batal</button>
-                    <button type="submit" class="px-5 py-2.5 bg-indigo-600 text-white font-medium rounded-xl shadow-sm hover:bg-indigo-700">Simpan Transaksi</button>
+                    <button type="submit" id="btnSimpanTx" class="px-5 py-2.5 bg-indigo-600 text-white font-medium rounded-xl shadow-sm hover:bg-indigo-700">Simpan Transaksi</button>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <!-- MODAL PRATINJAU BUKTI FOTO TRANSAKSI -->
+    <div id="modalLihatFoto" onclick="tutupModal('modalLihatFoto')" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/75 backdrop-blur-sm">
+        <div onclick="event.stopPropagation()" class="bg-white dark:bg-slate-800 rounded-2xl max-w-lg w-full p-4 sm:p-5 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-3.5">
+            <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-700 pb-2.5">
+                <div class="min-w-0 pr-2">
+                    <h3 id="modalLihatFotoTitle" class="font-bold text-slate-800 dark:text-white text-sm sm:text-base truncate">Bukti Transaksi</h3>
+                    <p id="modalLihatFotoSub" class="text-[11px] text-slate-400 truncate"></p>
+                </div>
+                <button onclick="tutupModal('modalLihatFoto')" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 shrink-0">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="bg-slate-100 dark:bg-slate-900 rounded-xl overflow-hidden flex items-center justify-center min-h-[220px] max-h-[65vh] relative">
+                <img id="modalLihatFotoImg" src="" alt="Bukti Transaksi" class="max-w-full max-h-[65vh] object-contain">
+            </div>
+
+            <div class="flex items-center justify-between pt-1">
+                <a id="modalLihatFotoExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1.5">
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    <span>Buka Gambar Penuh</span>
+                </a>
+                <button type="button" onclick="tutupModal('modalLihatFoto')" class="px-4 py-2 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold rounded-xl hover:bg-slate-200 dark:hover:bg-slate-600 transition">
+                    Tutup
+                </button>
+            </div>
         </div>
     </div>
 
@@ -842,9 +908,9 @@
     <!-- ==================== LOGIC JAVASCRIPT LENGKAP ==================== -->
     <script>
         // =========================================================
-        // KONFIGURASI & STATE BUKUSAKU (TERINTEGRASI SPREADSHEET)
+        // KONFIGURASI & STATE BUKUSAKU (TERINTEGRASI SPREADSHEET & DRIVE)
         // =========================================================
-        const DEFAULT_SPREADSHEET_URL = "https://script.google.com/macros/s/AKfycbxaAg-nx3AaffLLNWqrxQ3GWRzuIkDV5wYafZLGBOiT9yeGJD7Gjy2oXhD7sUer0utf0A/exec";
+        const DEFAULT_SPREADSHEET_URL = "https://script.google.com/macros/s/AKfycbwZBUK8eZBDld407v1k8QOvK5Il3IuxubfPc1-W12ymiE2O0tyOuSdubHmrHKxIrEvzuQ/exec";
 
         function getSpreadsheetApiUrl() {
             const saved = localStorage.getItem("bukuSakuScriptUrl");
@@ -866,6 +932,10 @@
         let bulanAktifGlobal = new Date().toISOString().slice(0, 7);
         let donutChartInstance = null;
         let lineChartInstance = null;
+
+        // State foto sementara pada modal Transaksi
+        let currentTxFotoBase64 = "";
+        let currentTxExistingFotoUrl = "";
 
         const KATEGORI_PENGELUARAN_DEFAULT = ["Makan", "Belanja", "Pendidikan", "Transportasi", "Hiburan", "Tagihan", "Lainnya"];
         const KATEGORI_PEMASUKAN_DEFAULT = ["Gaji", "Bonus", "Affiliate", "Investasi", "Lainnya"];
@@ -931,7 +1001,9 @@
                     nominal: Number(t.nominal ?? t["Nominal (Rp)"] ?? 0),
                     tanggal: normalisasiTanggal(t.tanggal || t["Tanggal"]),
                     waktu: String(t.waktu || t["Waktu"] || "00:00").slice(0, 5),
-                    catatan: String(t.catatan || t["Catatan"] || "")
+                    catatan: String(t.catatan || t["Catatan"] || ""),
+                    buktiFoto: String(t.buktiFoto || t["Bukti Foto"] || ""),
+                    fotoBase64: String(t.fotoBase64 || "")
                 })),
                 anggaran: rawBg.map((a, idx) => {
                     const aktifRaw = a.aktif !== undefined ? a.aktif : a["Status Aktif"];
@@ -958,6 +1030,132 @@
             };
         }
 
+        // =========================================================
+        // KOMPRESI FOTO OTOMATIS (CANVAS CLIENT-SIDE) & DRAG-DROP
+        // =========================================================
+        function kompresGambarOtomatis(file, maxDimension = 1024, quality = 0.72) {
+            return new Promise((resolve, reject) => {
+                if (!file || !file.type.startsWith("image/")) {
+                    reject(new Error("File harus berupa gambar (JPG/PNG/WebP)."));
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        let width = img.width;
+                        let height = img.height;
+
+                        if (width > maxDimension || height > maxDimension) {
+                            if (width > height) {
+                                height = Math.round((height * maxDimension) / width);
+                                width = maxDimension;
+                            } else {
+                                width = Math.round((width * maxDimension) / height);
+                                height = maxDimension;
+                            }
+                        }
+
+                        const canvas = document.createElement("canvas");
+                        canvas.width = width;
+                        canvas.height = height;
+
+                        const ctx = canvas.getContext("2d");
+                        ctx.drawImage(img, 0, 0, width, height);
+
+                        const compressedDataUrl = canvas.toDataURL("image/jpeg", quality);
+                        const approxKB = Math.round((compressedDataUrl.length * 3) / 4 / 1024);
+                        resolve({ dataUrl: compressedDataUrl, sizeKB: approxKB });
+                    };
+                    img.onerror = () => reject(new Error("Gagal memproses gambar."));
+                    img.src = e.target.result;
+                };
+                reader.onerror = () => reject(new Error("Gagal membaca file."));
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function prosesFileFotoTx(file) {
+            if (!file) return;
+            const infoText = document.getElementById("txFotoInfoText");
+            const sizeText = document.getElementById("txFotoSizeText");
+            const previewWrapper = document.getElementById("txFotoPreviewWrapper");
+            const previewImg = document.getElementById("txFotoPreviewImg");
+            const dropzone = document.getElementById("txFotoDropzone");
+
+            try {
+                dropzone.classList.add("hidden");
+                previewWrapper.classList.remove("hidden");
+                infoText.textContent = "Mengompresi foto otomatis...";
+                sizeText.textContent = "Mohon tunggu sebentar...";
+
+                const result = await kompresGambarOtomatis(file, 1024, 0.72);
+                currentTxFotoBase64 = result.dataUrl;
+                currentTxExistingFotoUrl = "";
+
+                previewImg.src = result.dataUrl;
+                infoText.textContent = file.name || "Bukti_Transaksi.jpg";
+                sizeText.textContent = `Terkompresi otomatis (${result.sizeKB} KB)`;
+                lucide.createIcons();
+            } catch (err) {
+                alert(err.message || "Gagal memproses foto.");
+                hapusFotoTerpilihTx();
+            }
+        }
+
+        function handlePilihFotoTx(event) {
+            const file = event.target.files[0];
+            if (file) prosesFileFotoTx(file);
+        }
+
+        function handleDragOverFoto(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            const dz = document.getElementById("txFotoDropzone");
+            dz.classList.add("border-indigo-500", "bg-indigo-50/60", "dark:bg-indigo-950/30");
+        }
+
+        function handleDragLeaveFoto(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            const dz = document.getElementById("txFotoDropzone");
+            dz.classList.remove("border-indigo-500", "bg-indigo-50/60", "dark:bg-indigo-950/30");
+        }
+
+        function handleDropFoto(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            handleDragLeaveFoto(event);
+            const files = event.dataTransfer && event.dataTransfer.files;
+            if (files && files.length > 0) {
+                prosesFileFotoTx(files[0]);
+            }
+        }
+
+        function hapusFotoTerpilihTx() {
+            currentTxFotoBase64 = "";
+            currentTxExistingFotoUrl = "";
+            const fileInput = document.getElementById("txFotoInput");
+            if (fileInput) fileInput.value = "";
+            document.getElementById("txFotoPreviewImg").src = "";
+            document.getElementById("txFotoPreviewWrapper").classList.add("hidden");
+            document.getElementById("txFotoDropzone").classList.remove("hidden");
+        }
+
+        function bukaModalLihatFoto(txId) {
+            const tx = dbState.transaksi.find(t => t.id === txId);
+            if (!tx || !tx.buktiFoto) return;
+
+            document.getElementById("modalLihatFotoTitle").textContent = tx.catatan || tx.kategori || "Bukti Transaksi";
+            document.getElementById("modalLihatFotoSub").textContent = `${tx.tanggal} ${tx.waktu || ''} • ${formatRupiah(tx.nominal)}`;
+            document.getElementById("modalLihatFotoImg").src = tx.buktiFoto;
+            document.getElementById("modalLihatFotoExternalLink").href = tx.buktiFoto;
+
+            document.getElementById("modalLihatFoto").classList.remove("hidden");
+            lucide.createIcons();
+        }
+
         // Indikator lingkaran sinkronisasi (Header & Tab Data)
         function setSyncStatus(text, type = "info") {
             const badge = document.getElementById("syncStatusBadge");
@@ -981,7 +1179,7 @@
                 colorClasses = "bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300";
                 if (dataStatusText) {
                     dataStatusText.className = "font-bold text-emerald-600 dark:text-emerald-400";
-                    dataStatusText.textContent = "Terhubung (Google Spreadsheet)";
+                    dataStatusText.textContent = "Terhubung (Google Spreadsheet & Drive)";
                 }
             } else if (type === "error") {
                 iconName = "alert-circle";
@@ -1055,7 +1253,7 @@
         }
 
         // ---------------------------------------------------------
-        // 2. SIMPAN OTOMATIS KE SPREADSHEET SETIAP ADA PERUBAHAN (1000ms)
+        // 2. SIMPAN OTOMATIS KE SPREADSHEET & DRIVE (1000ms)
         // ---------------------------------------------------------
         let syncTimer = null;
 
@@ -1065,9 +1263,13 @@
         }
 
         function simpanKeSpreadsheetSekarang(immediate = false) {
-            localStorage.setItem("bukuSakuCache", JSON.stringify(dbState));
+            try {
+                localStorage.setItem("bukuSakuCache", JSON.stringify(dbState));
+            } catch (storageErr) {
+                console.warn("Cache lokal penuh, langsung sync ke server.");
+            }
             setPendingSyncFlag(true);
-            setSyncStatus("Menyimpan ke Spreadsheet...", "loading");
+            setSyncStatus("Menyimpan ke Spreadsheet & Drive...", "loading");
 
             const executePost = async () => {
                 if (!navigator.onLine) {
@@ -1082,8 +1284,17 @@
                     });
                     const json = await res.json();
                     if (json.status === "success") {
+                        // Perbarui URL Google Drive hasil upload dari server jika ada
+                        if (json.data && Array.isArray(json.data.transaksi)) {
+                            dbState.transaksi = normalisasiDbData(json.data).transaksi;
+                            try {
+                                localStorage.setItem("bukuSakuCache", JSON.stringify(dbState));
+                            } catch (e) {}
+                            renderRecentTransaksi();
+                            renderTabelTransaksi();
+                        }
                         setPendingSyncFlag(false);
-                        setSyncStatus("Tersimpan ke Spreadsheet", "success");
+                        setSyncStatus("Tersimpan ke Spreadsheet & Drive", "success");
                     } else {
                         throw new Error(json.message || "Gagal menyimpan");
                     }
@@ -1103,7 +1314,7 @@
         }
 
         function resetCacheLokal() {
-            if (!confirm("Bersihkan cache & riwayat notifikasi di browser ini? Data di Google Spreadsheet tetap aman.")) return;
+            if (!confirm("Bersihkan cache & riwayat notifikasi di browser ini? Data di Google Spreadsheet & Drive tetap aman.")) return;
             localStorage.removeItem("bukuSakuCache");
             localStorage.removeItem("bukuSakuNotifLogs");
             setPendingSyncFlag(false);
@@ -1417,12 +1628,24 @@
             });
         }
 
+        function renderTombolLihatBukti(tx) {
+            if (!tx.buktiFoto) {
+                return `<span class="text-slate-300 dark:text-slate-600 text-xs">-</span>`;
+            }
+            return `
+                <button type="button" onclick="bukaModalLihatFoto('${tx.id}')" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/80 dark:hover:bg-indigo-900/80 text-indigo-600 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/80 text-[11px] font-semibold transition shadow-2xs">
+                    <i data-lucide="image" class="w-3.5 h-3.5"></i>
+                    <span>Lihat</span>
+                </button>
+            `;
+        }
+
         function renderRecentTransaksi() {
             const tbody = document.getElementById("tblRecentTransaksi");
             const txRecent = [...dbState.transaksi].sort((a,b) => (b.tanggal + (b.waktu || "")).localeCompare(a.tanggal + (a.waktu || ""))).slice(0, 5);
 
             if (txRecent.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="4" class="py-4 text-center text-slate-400">Belum ada transaksi.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="5" class="py-4 text-center text-slate-400">Belum ada transaksi.</td></tr>`;
                 return;
             }
 
@@ -1440,11 +1663,15 @@
                     <td class="py-2.5 px-3 text-slate-500 dark:text-slate-400 text-xs">
                         ${t.tanggal} <span class="text-[10px] text-slate-400">${t.waktu || ''}</span>
                     </td>
+                    <td class="py-2.5 px-3 text-center">
+                        ${renderTombolLihatBukti(t)}
+                    </td>
                     <td class="py-2.5 px-4 sm:px-3 text-right font-bold ${t.tipe === 'Pemasukan' ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-800 dark:text-white'}">
                         ${t.tipe === 'Pemasukan' ? '+' : '-'}${formatRupiah(t.nominal)}
                     </td>
                 </tr>
             `).join('');
+            lucide.createIcons();
         }
 
         function resetFilterTransaksi() {
@@ -1484,7 +1711,7 @@
             });
 
             if (filtered.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400">Tidak ada data transaksi yang sesuai filter.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400">Tidak ada data transaksi yang sesuai filter.</td></tr>`;
                 return;
             }
 
@@ -1502,6 +1729,9 @@
                     <td class="py-3 px-4 text-slate-600 dark:text-slate-300">${t.kategori}</td>
                     <td class="py-3 px-4 text-slate-500 dark:text-slate-400">
                         ${t.tanggal} <span class="text-[11px] text-slate-400">${t.waktu || ''}</span>
+                    </td>
+                    <td class="py-3 px-4 text-center">
+                        ${renderTombolLihatBukti(t)}
                     </td>
                     <td class="py-3 px-4 text-right font-bold ${t.tipe === 'Pemasukan' ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-800 dark:text-white'}">
                         ${t.tipe === 'Pemasukan' ? '+' : '-'}${formatRupiah(t.nominal)}
@@ -1766,7 +1996,9 @@
                 nominal: Number(formData.nominal),
                 tanggal: formData.tanggal,
                 waktu: formData.waktu || "00:00",
-                catatan: formData.catatan || ""
+                catatan: formData.catatan || "",
+                buktiFoto: currentTxFotoBase64 ? currentTxFotoBase64 : (currentTxExistingFotoUrl || ""),
+                fotoBase64: currentTxFotoBase64 || ""
             };
 
             if (editId) {
@@ -1793,6 +2025,7 @@
             document.getElementById("txEditId").value = "";
             document.getElementById("txNominal").value = "";
             document.getElementById("txCatatan").value = "";
+            hapusFotoTerpilihTx();
 
             const now = new Date();
             document.getElementById("txTanggal").value = now.toISOString().split('T')[0];
@@ -1805,6 +2038,7 @@
 
             updateKategoriDropdown("Pengeluaran");
             document.getElementById("modalTransaksi").classList.remove("hidden");
+            lucide.createIcons();
         }
 
         function editTransaksi(id) {
@@ -1818,6 +2052,16 @@
             document.getElementById("txWaktu").value = item.waktu || "00:00";
             document.getElementById("txCatatan").value = item.catatan || "";
 
+            hapusFotoTerpilihTx();
+            if (item.buktiFoto) {
+                currentTxExistingFotoUrl = item.buktiFoto;
+                document.getElementById("txFotoDropzone").classList.add("hidden");
+                document.getElementById("txFotoPreviewWrapper").classList.remove("hidden");
+                document.getElementById("txFotoPreviewImg").src = item.buktiFoto;
+                document.getElementById("txFotoInfoText").textContent = "Bukti foto tersimpan";
+                document.getElementById("txFotoSizeText").textContent = "Klik Hapus untuk mengganti/menghapus foto";
+            }
+
             const radios = document.getElementsByName("txTipe");
             for (let r of radios) {
                 if (r.value === item.tipe) r.checked = true;
@@ -1825,6 +2069,7 @@
 
             updateKategoriDropdown(item.tipe, item.kategori);
             document.getElementById("modalTransaksi").classList.remove("hidden");
+            lucide.createIcons();
         }
 
         function updateKategoriDropdown(tipe, selectedKat = null) {
@@ -2125,7 +2370,9 @@
                     nominal: nominal,
                     tanggal: now.toISOString().split('T')[0],
                     waktu: now.toTimeString().split(' ')[0].slice(0, 5),
-                    catatan: catatanInput || `${arah === "setor" ? "Setor" : "Tarik"} ${labelTarget}`
+                    catatan: catatanInput || `${arah === "setor" ? "Setor" : "Tarik"} ${labelTarget}`,
+                    buktiFoto: "",
+                    fotoBase64: ""
                 };
                 dbState.transaksi.unshift(txRecord);
                 tambahNotifikasiTransaksi(txRecord, false);
@@ -2148,7 +2395,8 @@
                 "Nominal (Rp)": t.nominal,
                 "Tanggal": t.tanggal,
                 "Waktu": t.waktu,
-                "Catatan": t.catatan
+                "Catatan": t.catatan,
+                "Bukti Foto": t.buktiFoto || ""
             }));
             const wsTx = XLSX.utils.json_to_sheet(txData);
             XLSX.utils.book_append_sheet(wb, wsTx, "Transaksi");
@@ -2204,7 +2452,9 @@
                         nominal: Number(r["Nominal (Rp)"] || 0),
                         tanggal: normalisasiTanggal(r["Tanggal"]),
                         waktu: String(r["Waktu"] || "00:00"),
-                        catatan: String(r["Catatan"] || "")
+                        catatan: String(r["Catatan"] || ""),
+                        buktiFoto: String(r["Bukti Foto"] || ""),
+                        fotoBase64: ""
                     }));
 
                     if (mergeMode) {
