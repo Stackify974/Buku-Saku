@@ -633,7 +633,7 @@
 
     <!-- ==================== ALL MODALS ==================== -->
 
-    <!-- MODAL 1: TRANSAKSI (DENGAN DROP FOTO, KOMPRESI OTOMATIS & TOMBOL HAPUS) -->
+    <!-- MODAL 1: TRANSAKSI (DENGAN TOMBOL CHOOSE FILE, DRAG-DROP, KOMPRESI OTOMATIS & TOMBOL HAPUS) -->
     <div id="modalTransaksi" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-900/60 backdrop-blur-sm">
         <div class="bg-white dark:bg-slate-800 rounded-t-3xl sm:rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-4 max-h-[92vh] overflow-y-auto custom-scrollbar">
             <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-700 pb-3">
@@ -688,24 +688,26 @@
                     <input type="text" id="txCatatan" placeholder="misal: Bayar buku, Gaji harian..." class="w-full px-3 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none">
                 </div>
 
-                <!-- DROP FOTO BUKTI TRANSAKSI -->
+                <!-- INPUT FILE BUKTI TRANSAKSI (GAYA CHOOSE FILE + DRAG & DROP + PREVIEW) -->
                 <div>
                     <label class="block font-medium text-slate-600 dark:text-slate-300 mb-1">Bukti Foto Transaksi (Opsional)</label>
                     <input type="file" id="txFotoInput" accept="image/*" class="hidden" onchange="handlePilihFotoTx(event)">
 
-                    <!-- Area Dropzone -->
+                    <!-- Bar Input Choose File (Mendukung Klik & Drag-and-Drop) -->
                     <div id="txFotoDropzone"
                          onclick="document.getElementById('txFotoInput').click()"
                          ondragover="handleDragOverFoto(event)"
                          ondragleave="handleDragLeaveFoto(event)"
                          ondrop="handleDropFoto(event)"
-                         class="border-2 border-dashed border-slate-300 dark:border-slate-600 hover:border-indigo-500 dark:hover:border-indigo-400 rounded-xl p-4 text-center cursor-pointer bg-slate-50/70 dark:bg-slate-900/60 transition flex flex-col items-center justify-center gap-1.5">
-                        <div class="w-9 h-9 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
-                            <i data-lucide="image-plus" class="w-5 h-5"></i>
-                        </div>
-                        <p class="text-xs font-semibold text-slate-700 dark:text-slate-200">Klik atau seret (drop) foto struk/bukti ke sini</p>
-                        <p class="text-[11px] text-slate-400">Otomatis terkompresi ringan &amp; tersimpan ke Google Drive</p>
+                         class="flex items-center gap-3 w-full px-2.5 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-400 rounded-xl cursor-pointer transition">
+                        <span class="px-3 py-1.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-200 shadow-2xs shrink-0">
+                            Choose File
+                        </span>
+                        <span id="txFotoChosenText" class="text-xs text-slate-500 dark:text-slate-400 truncate">
+                            No file chosen
+                        </span>
                     </div>
+                    <p class="text-[11px] text-slate-400 mt-1">Klik atau seret foto ke kotak di atas. Otomatis terkompresi ringan &amp; tersimpan ke Google Drive.</p>
 
                     <!-- Preview Foto + Tombol Hapus -->
                     <div id="txFotoPreviewWrapper" class="hidden mt-2 relative rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 p-2.5">
@@ -910,7 +912,7 @@
         // =========================================================
         // KONFIGURASI & STATE BUKUSAKU (TERINTEGRASI SPREADSHEET & DRIVE)
         // =========================================================
-        const DEFAULT_SPREADSHEET_URL = "https://script.google.com/macros/s/AKfycbwZBUK8eZBDld407v1k8QOvK5Il3IuxubfPc1-W12ymiE2O0tyOuSdubHmrHKxIrEvzuQ/exec";
+        const DEFAULT_SPREADSHEET_URL = "https://script.google.com/macros/s/AKfycbxaAg-nx3AaffLLNWqrxQ3GWRzuIkDV5wYafZLGBOiT9yeGJD7Gjy2oXhD7sUer0utf0A/exec";
 
         function getSpreadsheetApiUrl() {
             const saved = localStorage.getItem("bukuSakuScriptUrl");
@@ -1078,14 +1080,18 @@
 
         async function prosesFileFotoTx(file) {
             if (!file) return;
+            const chosenText = document.getElementById("txFotoChosenText");
             const infoText = document.getElementById("txFotoInfoText");
             const sizeText = document.getElementById("txFotoSizeText");
             const previewWrapper = document.getElementById("txFotoPreviewWrapper");
             const previewImg = document.getElementById("txFotoPreviewImg");
-            const dropzone = document.getElementById("txFotoDropzone");
 
             try {
-                dropzone.classList.add("hidden");
+                if (chosenText) {
+                    chosenText.textContent = `${file.name} (Mengompresi...)`;
+                    chosenText.classList.remove("text-slate-500", "dark:text-slate-400");
+                    chosenText.classList.add("text-slate-700", "dark:text-slate-200");
+                }
                 previewWrapper.classList.remove("hidden");
                 infoText.textContent = "Mengompresi foto otomatis...";
                 sizeText.textContent = "Mohon tunggu sebentar...";
@@ -1094,8 +1100,13 @@
                 currentTxFotoBase64 = result.dataUrl;
                 currentTxExistingFotoUrl = "";
 
+                const fileNameFinal = file.name || "Bukti_Transaksi.jpg";
+                if (chosenText) {
+                    chosenText.textContent = `${fileNameFinal} (${result.sizeKB} KB)`;
+                }
+
                 previewImg.src = result.dataUrl;
-                infoText.textContent = file.name || "Bukti_Transaksi.jpg";
+                infoText.textContent = fileNameFinal;
                 sizeText.textContent = `Terkompresi otomatis (${result.sizeKB} KB)`;
                 lucide.createIcons();
             } catch (err) {
@@ -1138,9 +1149,14 @@
             currentTxExistingFotoUrl = "";
             const fileInput = document.getElementById("txFotoInput");
             if (fileInput) fileInput.value = "";
+            const chosenText = document.getElementById("txFotoChosenText");
+            if (chosenText) {
+                chosenText.textContent = "No file chosen";
+                chosenText.classList.remove("text-slate-700", "dark:text-slate-200");
+                chosenText.classList.add("text-slate-500", "dark:text-slate-400");
+            }
             document.getElementById("txFotoPreviewImg").src = "";
             document.getElementById("txFotoPreviewWrapper").classList.add("hidden");
-            document.getElementById("txFotoDropzone").classList.remove("hidden");
         }
 
         function bukaModalLihatFoto(txId) {
@@ -2055,7 +2071,12 @@
             hapusFotoTerpilihTx();
             if (item.buktiFoto) {
                 currentTxExistingFotoUrl = item.buktiFoto;
-                document.getElementById("txFotoDropzone").classList.add("hidden");
+                const chosenText = document.getElementById("txFotoChosenText");
+                if (chosenText) {
+                    chosenText.textContent = "Bukti_Tersimpan.jpg";
+                    chosenText.classList.remove("text-slate-500", "dark:text-slate-400");
+                    chosenText.classList.add("text-slate-700", "dark:text-slate-200");
+                }
                 document.getElementById("txFotoPreviewWrapper").classList.remove("hidden");
                 document.getElementById("txFotoPreviewImg").src = item.buktiFoto;
                 document.getElementById("txFotoInfoText").textContent = "Bukti foto tersimpan";
