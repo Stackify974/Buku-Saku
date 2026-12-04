@@ -96,11 +96,11 @@
                         <i data-lucide="wallet" class="w-5 h-5 sm:w-6 sm:h-6"></i>
                     </div>
                     <div class="min-w-0">
-                        <div class="flex items-center space-x-1.5 sm:space-x-2">
-                            <h1 class="font-serif font-bold text-lg sm:text-xl text-slate-900 dark:text-white tracking-tight truncate">BukuSaku</h1>
-                            <!-- Spreadsheet Sync Badge Status -->
-                            <span id="syncStatusBadge" class="text-[10px] sm:text-xs font-medium px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 flex items-center gap-1 shrink-0">
-                                <i data-lucide="refresh-cw" class="w-3 h-3 animate-spin"></i> <span class="hidden sm:inline">Memuat dari Spreadsheet...</span>
+                        <div class="flex items-center space-x-1.5 sm:space-x-2 flex-nowrap">
+                            <h1 class="font-serif font-bold text-base sm:text-xl text-slate-900 dark:text-white tracking-tight truncate">BukuSaku</h1>
+                            <!-- Indikator Lingkaran Sync Spreadsheet (Berputar saat memuat/menyimpan, berhenti saat selesai) -->
+                            <span id="syncStatusBadge" title="Memuat data dari Spreadsheet..." class="w-6 h-6 sm:w-6 sm:h-6 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 flex items-center justify-center shrink-0 transition-colors">
+                                <i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i>
                             </span>
                         </div>
                         <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">Laporan keuangan pribadi</p>
@@ -324,7 +324,7 @@
                 </button>
             </div>
 
-            <!-- KARTU RINGKAS BULAN AKTIF (PINDAHAN DARI DASHBOARD KE FITUR TRANSAKSI) -->
+            <!-- KARTU RINGKAS BULAN AKTIF -->
             <div class="space-y-3 sm:space-y-4">
                 <div class="flex overflow-x-auto gap-2.5 pb-1 custom-scrollbar">
                     <div class="bg-white dark:bg-slate-800 rounded-xl px-3.5 py-2.5 border border-slate-200 dark:border-slate-700/80 shadow-sm flex items-center justify-between gap-3 min-w-[205px] sm:min-w-[235px] flex-1 shrink-0">
@@ -358,7 +358,7 @@
                     </div>
                 </div>
 
-                <!-- RECENT TRANSACTIONS TABLE (PINDAHAN DARI DASHBOARD KE FITUR TRANSAKSI) -->
+                <!-- RECENT TRANSACTIONS TABLE -->
                 <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-700/80 shadow-sm space-y-3 sm:space-y-4">
                     <div>
                         <h3 class="font-bold text-slate-800 dark:text-white text-sm sm:text-base">Transaksi Terbaru</h3>
@@ -958,23 +958,26 @@
             };
         }
 
-        // Indikator status sinkronisasi (Header & Tab Data)
+        // Indikator lingkaran sinkronisasi (Header & Tab Data)
         function setSyncStatus(text, type = "info") {
             const badge = document.getElementById("syncStatusBadge");
             const dataStatusText = document.getElementById("dataConnectionStatusText");
 
-            let iconName = "refresh-cw";
+            let iconName = "loader-2";
             let animateClass = "";
             let colorClasses = "bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300";
 
             if (type === "loading") {
+                iconName = "loader-2";
                 animateClass = "animate-spin";
+                colorClasses = "bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300";
                 if (dataStatusText) {
                     dataStatusText.className = "font-bold text-indigo-600 dark:text-indigo-400";
                     dataStatusText.textContent = text;
                 }
             } else if (type === "success") {
-                iconName = "check-circle";
+                iconName = "check";
+                animateClass = "";
                 colorClasses = "bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300";
                 if (dataStatusText) {
                     dataStatusText.className = "font-bold text-emerald-600 dark:text-emerald-400";
@@ -982,6 +985,7 @@
                 }
             } else if (type === "error") {
                 iconName = "alert-circle";
+                animateClass = "";
                 colorClasses = "bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300";
                 if (dataStatusText) {
                     dataStatusText.className = "font-bold text-rose-600 dark:text-rose-400";
@@ -990,8 +994,10 @@
             }
 
             if (badge) {
-                badge.className = `text-[10px] sm:text-xs font-medium px-2 py-0.5 rounded-full flex items-center gap-1 transition-all shrink-0 ${colorClasses}`;
-                badge.innerHTML = `<i data-lucide="${iconName}" class="w-3 h-3 ${animateClass}"></i> <span class="hidden sm:inline">${text}</span>`;
+                badge.title = text;
+                badge.setAttribute("aria-label", text);
+                badge.className = `w-6 h-6 rounded-full flex items-center justify-center transition-colors shrink-0 ${colorClasses}`;
+                badge.innerHTML = `<i data-lucide="${iconName}" class="w-3.5 h-3.5 ${animateClass}"></i>`;
             }
             lucide.createIcons();
         }
@@ -1038,7 +1044,7 @@
                     dbState = normalisasiDbData(json.data);
                     localStorage.setItem("bukuSakuCache", JSON.stringify(dbState));
                     renderSemuaUI();
-                    setSyncStatus("Tersinkron dengan Spreadsheet", "success");
+                    setSyncStatus("Data diperbarui dari Spreadsheet", "success");
                 } else {
                     throw new Error(json.message || "Respon tidak valid");
                 }
